@@ -8,12 +8,13 @@ import { QuickActions } from '@/src/components/home/QuickActions';
 import { RecentTransactions } from '@/src/components/home/RecentTransactions';
 import { CreditScorePreview } from '@/src/components/home/CreditScorePreview';
 import { MotionIn } from '@/src/components/motion/MotionIn';
+import { MotionHero } from '@/src/components/motion/MotionHero';
 
 export default function HomeScreen() {
   return (
-    <Screen>
+    <Screen stickyTitle="AVENOR">
       <MotionIn><HomeHeader /></MotionIn>
-      <MotionIn delay={55}><BusinessOverview /></MotionIn>
+      <MotionHero><MotionIn delay={55}><BusinessOverview /></MotionIn></MotionHero>
       <MotionIn delay={105}><QuickActions /></MotionIn>
       <MotionIn delay={155}><FinancialPerformance /></MotionIn>
       <MotionIn delay={205}><DailyTotals /></MotionIn>

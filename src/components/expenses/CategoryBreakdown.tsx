@@ -26,12 +26,12 @@ export function CategoryBreakdown({ categories, total }: { categories: ExpenseCa
             <Circle cx="60" cy="60" r={radius} fill="none" stroke="#30293B" strokeWidth={18}/>
             {slices.map((slice) => <Circle key={slice.name} cx="60" cy="60" r={radius} fill="none" stroke={slice.color} strokeWidth={18} strokeDasharray={`${slice.length} ${circumference - slice.length}`} strokeDashoffset={-slice.offset} transform="rotate(-90 60 60)"/>)}
           </Svg>
-          <View className="absolute items-center"><Text variant="muted" className="text-[10px]">Total spent</Text><Text variant="heading" className="mt-0.5 text-[15px]">{formatBDT(total)}</Text></View>
+          <View className="absolute items-center"><Text variant="muted" className="text-[12px]">Total spent</Text><Text variant="heading" className="mt-0.5 text-[15px]">{formatBDT(total)}</Text></View>
         </View>
         <View className={compact ? 'w-full gap-3' : 'flex-1 gap-3'}>
           {categories.map((category) => <View key={category.name} className="flex-row items-start">
             <View className="mr-2 mt-1 h-2.5 w-2.5 rounded-full" style={{ backgroundColor: category.color }}/>
-            <View className="flex-1"><View className="flex-row items-center justify-between"><Text variant="semibold" numberOfLines={1} className="flex-1 text-[11px]">{category.name}</Text><Text variant="semibold" className="ml-1 text-[11px]">{formatBDT(category.amount)}</Text></View><Text variant="muted" className="mt-0.5 text-[10px]">{total > 0 ? Math.round(category.amount / total * 100) : 0}%</Text></View>
+            <View className="flex-1"><View className="flex-row items-center justify-between"><Text variant="semibold" numberOfLines={1} className="flex-1 text-[12px]">{category.name}</Text><Text variant="semibold" className="ml-1 text-[12px]">{formatBDT(category.amount)}</Text></View><Text variant="muted" className="mt-0.5 text-[12px]">{total > 0 ? Math.round(category.amount / total * 100) : 0}%</Text></View>
           </View>)}
         </View>
       </View>

@@ -26,13 +26,13 @@ export default function RootLayout() {
   return (
     <LanguageProvider>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 360, contentStyle: { backgroundColor: colors.background } }}>
+      <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 340, gestureEnabled: true, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="credit-trust" options={{ presentation: 'card' }} />
-        <Stack.Screen name="voice-ledger" options={{ presentation: 'card' }} />
-        <Stack.Screen name="dues-tracker" options={{ presentation: 'card' }} />
-        <Stack.Screen name="partner-credit" options={{ presentation: 'card' }} />
-        <Stack.Screen name="lender-portal" options={{ presentation: 'card' }} />
+        <Stack.Screen name="credit-trust" options={{ presentation: 'card', animation: 'ios_from_right' }} />
+        <Stack.Screen name="voice-ledger" options={{ presentation: 'card', animation: 'fade_from_bottom' }} />
+        <Stack.Screen name="dues-tracker" options={{ presentation: 'card', animation: 'ios_from_right' }} />
+        <Stack.Screen name="partner-credit" options={{ presentation: 'card', animation: 'ios_from_right' }} />
+        <Stack.Screen name="lender-portal" options={{ presentation: 'card', animation: 'ios_from_right' }} />
       </Stack>
     </LanguageProvider>
   );

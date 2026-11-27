@@ -55,8 +55,8 @@ export default function WelcomeScreen() {
               <Text variant="display" className="mt-1 text-[29px] text-white">{formatBDT(dashboardSummary.balance)}</Text>
               <View className="my-4 h-px bg-white/20" />
               <View className="flex-row items-center justify-between">
-                <View><Text className="text-[10px] tracking-[1px] text-white/55">SALES</Text><Text variant="semibold" className="mt-1 text-sm text-white">{formatBDT(dashboardSummary.todaySales)}</Text></View>
-                <View><Text className="text-[10px] tracking-[1px] text-white/55">EXPENSES</Text><Text variant="semibold" className="mt-1 text-sm text-white">{formatBDT(dashboardSummary.todayExpenses)}</Text></View>
+                <View><Text className="text-[12px] tracking-[1px] text-white/55">SALES</Text><Text variant="semibold" className="mt-1 text-sm text-white">{formatBDT(dashboardSummary.todaySales)}</Text></View>
+                <View><Text className="text-[12px] tracking-[1px] text-white/55">EXPENSES</Text><Text variant="semibold" className="mt-1 text-sm text-white">{formatBDT(dashboardSummary.todayExpenses)}</Text></View>
                 <View className="h-9 w-9 items-center justify-center rounded-xl bg-primary/40"><Sparkles size={17} color="#F4EAFE" /></View>
               </View>
             </View>

@@ -11,7 +11,7 @@ const categories = ['Inventory', 'Rent', 'Delivery', 'Utilities', 'Supplies', 'O
 const paymentMethods = ['Cash', 'Bank', 'Mobile Wallet'];
 type Picker = 'category' | 'payment' | null;
 
-function FieldLabel({ children }: { children: string }) { return <Text variant="muted" className="mb-1.5 text-[11px]">{children}</Text>; }
+function FieldLabel({ children }: { children: string }) { return <Text variant="muted" className="mb-1.5 text-[12px]">{children}</Text>; }
 
 function EntryInput({ value, onChangeText, placeholder, keyboardType = 'default' }: { value: string; onChangeText: (value: string) => void; placeholder: string; keyboardType?: 'default' | 'decimal-pad' }) {
   return <TextField value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={colors.secondary} keyboardType={keyboardType} className="px-3.5"/>;

@@ -1,17 +1,22 @@
-import { View } from 'react-native';
-import { MotionPressable as Pressable } from '@/src/components/motion/MotionPressable';
-import { Text } from '@/src/components/ui/Text';
+import { MotionSegmentedControl } from '@/src/components/motion/MotionSegmentedControl';
 
 export type TransactionSection = 'sales' | 'expenses';
 
+const options = [
+  { value: 'sales', label: 'Sales' },
+  { value: 'expenses', label: 'Expenses' },
+] as const;
+
 export function TransactionSwitcher({ value, onChange }: { value: TransactionSection; onChange: (value: TransactionSection) => void }) {
-  return <View className="mb-5 flex-row rounded-full bg-card p-1">
-    {(['sales', 'expenses'] as const).map((section) => {
-      const selected = section === value;
-      const title = section === 'sales' ? 'Sales' : 'Expenses';
-      return <Pressable key={section} onPress={() => onChange(section)} accessibilityRole="tab" accessibilityState={{ selected }} className={`flex-1 items-center rounded-full py-2.5 ${selected ? 'bg-primary' : ''}`}>
-        <Text variant={selected ? 'semibold' : 'medium'} className={`text-[12px] ${selected ? 'text-background' : 'text-secondary'}`}>{title}</Text>
-      </Pressable>;
-    })}
-  </View>;
+  return (
+    <MotionSegmentedControl
+      options={options}
+      value={value}
+      onChange={onChange}
+      containerClassName="mb-5 flex-row rounded-full bg-card p-1"
+      itemClassName="py-2.5"
+      textClassName="text-[12px]"
+      accessibilityRole="tab"
+    />
+  );
 }

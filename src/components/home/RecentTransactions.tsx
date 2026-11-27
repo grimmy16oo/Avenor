@@ -17,7 +17,7 @@ export function RecentTransactions() {
           const Icon = isSale ? ArrowDownLeft : ArrowUpRight;
           return <View key={transaction.id} className={`flex-row items-center py-3.5 ${index < recentTransactions.length - 1 ? ' ' : ''}`}>
             <View className="mr-3 h-9 w-9 items-center justify-center rounded-full bg-elevated"><Icon size={17} color={isSale ? colors.lavender : colors.primary}/></View>
-            <View className="flex-1"><Text variant="semibold" className="text-[13px]">{transaction.title}</Text><Text variant="muted" className="mt-0.5 text-[10px]">{transaction.detail}</Text></View>
+            <View className="flex-1"><Text variant="semibold" className="text-[13px]">{transaction.title}</Text><Text variant="muted" className="mt-0.5 text-[12px]">{transaction.detail}</Text></View>
             <Text variant="semibold" className={`text-[13px] ${isSale ? 'text-lavender' : ''}`}>{isSale ? '+' : '−'}{formatBDT(transaction.amount)}</Text>
           </View>;
         })}

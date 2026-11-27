@@ -8,6 +8,9 @@ import { InventoryItemForm } from '@/src/components/inventory/InventoryItemForm'
 import { InventoryOverview } from '@/src/components/inventory/InventoryOverview';
 import { PageHeader } from '@/src/components/ui/PageHeader';
 import { Button } from '@/src/components/ui/Button';
+import { MotionCounter } from '@/src/components/motion/MotionCounter';
+import { MotionHero } from '@/src/components/motion/MotionHero';
+import { MotionIn } from '@/src/components/motion/MotionIn';
 import { initialInventory, formatBDT } from '@/src/services/mockFinance';
 import type { InventoryItem } from '@/src/types/finance';
 import { colors } from '@/src/theme/tokens';
@@ -28,13 +31,13 @@ export default function InventoryScreen() {
   };
 
   return <>
-    <Screen>
-      <PageHeader title="Inventory" subtitle="Keep your products in order." action={<View className="h-11 w-11 items-center justify-center rounded-full   bg-card"><Boxes size={19} color={colors.lavender}/></View>}/>
-      <InventoryOverview quantity={quantity} lowStock={lowStock}/>
-      <Card className="mb-6 flex-row items-center justify-between bg-elevated px-5 py-5"><View><Text variant="muted" className="text-[11px]">ESTIMATED STOCK VALUE</Text><Text variant="display" className="mt-1 text-[24px]">{formatBDT(stockValue)}</Text></View><View className="h-10 w-10 items-center justify-center rounded-xl bg-primary/20"><Sparkles size={19} color={colors.lavender}/></View></Card>
-      <Button onPress={() => setFormOpen(true)} className="mb-6"><Plus size={19} color="white" strokeWidth={2.5}/><Text variant="semibold" className="ml-2 text-[15px]">Add Product</Text></Button>
-      <InventoryCatalog items={items} onSelect={setSelected}/>
-      {selected && <Card className="mb-6 bg-elevated px-5 py-5"><Text variant="heading" className="text-[16px]">{selected.name}</Text><Text variant="muted" className="mt-1 text-[12px]">{selected.category}</Text><View className="my-4"/><View className="flex-row justify-between"><View><Text variant="muted" className="text-[11px]">QUANTITY</Text><Text variant="semibold" className="mt-1 text-[15px]">{selected.quantity} pcs</Text></View><View><Text variant="muted" className="text-[11px]">UNIT PRICE</Text><Text variant="semibold" className="mt-1 text-[15px]">{formatBDT(selected.unitPrice)}</Text></View><View><Text variant="muted" className="text-[11px]">STOCK VALUE</Text><Text variant="semibold" className="mt-1 text-[15px]">{formatBDT(selected.quantity * selected.unitPrice)}</Text></View></View></Card>}
+    <Screen stickyTitle="Inventory">
+      <PageHeader title="Inventory" subtitle="Keep your products in order." action={<View className="h-11 w-11 items-center justify-center rounded-full bg-card"><Boxes size={19} color={colors.lavender}/></View>}/>
+      <MotionHero><MotionIn><InventoryOverview quantity={quantity} lowStock={lowStock}/></MotionIn></MotionHero>
+      <MotionIn delay={60}><Card className="mb-6 flex-row items-center justify-between bg-elevated px-5 py-5"><View><Text variant="muted" className="text-[12px]">ESTIMATED STOCK VALUE</Text><MotionCounter value={stockValue} prefix="৳" variant="display" className="mt-1 text-[24px]"/></View><View className="h-10 w-10 items-center justify-center rounded-xl bg-primary/20"><Sparkles size={19} color={colors.lavender}/></View></Card></MotionIn>
+      <MotionIn delay={110}><Button onPress={() => setFormOpen(true)} className="mb-6"><Plus size={19} color="white" strokeWidth={2.5}/><Text variant="semibold" className="ml-2 text-[15px]">Add Product</Text></Button></MotionIn>
+      <MotionIn delay={150}><InventoryCatalog items={items} onSelect={setSelected}/></MotionIn>
+      {selected && <MotionIn key={selected.id} distance={8}><Card className="mb-6 bg-elevated px-5 py-5"><Text variant="heading" className="text-[16px]">{selected.name}</Text><Text variant="muted" className="mt-1 text-[12px]">{selected.category}</Text><View className="my-4"/><View className="flex-row justify-between"><View><Text variant="muted" className="text-[12px]">QUANTITY</Text><Text variant="semibold" className="mt-1 text-[15px]">{selected.quantity} pcs</Text></View><View><Text variant="muted" className="text-[12px]">UNIT PRICE</Text><Text variant="semibold" className="mt-1 text-[15px]">{formatBDT(selected.unitPrice)}</Text></View><View><Text variant="muted" className="text-[12px]">STOCK VALUE</Text><Text variant="semibold" className="mt-1 text-[15px]">{formatBDT(selected.quantity * selected.unitPrice)}</Text></View></View></Card></MotionIn>}
     </Screen>
     <InventoryItemForm visible={formOpen} onClose={() => setFormOpen(false)} onSave={addItem}/>
   </>;
