@@ -1,70 +1,28 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { ArrowLeftRight, House, Landmark, Package, UserRound } from 'lucide-react-native';
+import { AvenorTabBar } from '@/src/components/navigation/AvenorTabBar';
+import { useLanguage } from '@/src/context/LanguageContext';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+const tabItems = [
+  { name: 'index', title: 'Home', icon: House },
+  { name: 'transactions', title: 'Ledger', icon: ArrowLeftRight },
+  { name: 'credit', title: 'Credit', icon: Landmark },
+  { name: 'inventory', title: 'Inventory', icon: Package },
+  { name: 'profile', title: 'Profile', icon: UserRound },
+] as const;
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+  const { t } = useLanguage();
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
+      tabBar={(props) => <AvenorTabBar {...props} />}
+      screenOptions={{ headerShown: false, tabBarShowLabel: false }}
+    >
+      {tabItems.map(({ name, title, icon: Icon }) => (
+        <Tabs.Screen key={name} name={name} options={{ title: t(title), tabBarIcon: ({ color, size }) => <Icon color={color} size={size} strokeWidth={1.8} /> }} />
+      ))}
+      <Tabs.Screen name="sales" options={{ href: null }} />
+      <Tabs.Screen name="expenses" options={{ href: null }} />
     </Tabs>
   );
 }

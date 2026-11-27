@@ -1,31 +1,25 @@
-import { StyleSheet } from 'react-native';
+import { Screen } from '@/src/components/ui/Screen';
+import { BusinessOverview } from '@/src/components/home/BusinessOverview';
+import { DailyTotals } from '@/src/components/home/DailyTotals';
+import { FinancialPerformance } from '@/src/components/home/FinancialPerformance';
+import { HomeHeader } from '@/src/components/home/HomeHeader';
+import { OutstandingDues } from '@/src/components/home/OutstandingDues';
+import { QuickActions } from '@/src/components/home/QuickActions';
+import { RecentTransactions } from '@/src/components/home/RecentTransactions';
+import { CreditScorePreview } from '@/src/components/home/CreditScorePreview';
+import { MotionIn } from '@/src/components/motion/MotionIn';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <Screen>
+      <MotionIn><HomeHeader /></MotionIn>
+      <MotionIn delay={55}><BusinessOverview /></MotionIn>
+      <MotionIn delay={105}><QuickActions /></MotionIn>
+      <MotionIn delay={155}><FinancialPerformance /></MotionIn>
+      <MotionIn delay={205}><DailyTotals /></MotionIn>
+      <MotionIn delay={255}><CreditScorePreview /></MotionIn>
+      <MotionIn delay={305}><OutstandingDues /></MotionIn>
+      <MotionIn delay={355}><RecentTransactions /></MotionIn>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
